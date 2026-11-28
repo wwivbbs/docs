@@ -10,8 +10,10 @@ The frequently asked questions for WWIV are separated by category.
 
 Why does WWIV say that NetFoss isn't installed correctly.
 
-	Make sure that NetFoss is extracted into C:\WWIV\NETFOSS (assuming that)
-	C:\wwiv is where WWIV is installed. 
+	WWIV doesn't include NetFoss. Download it from https://pcmicro.com/netfoss/
+	and extract it into C:\WWIV\NETFOSS (assuming that C:\wwiv is where
+	WWIV is installed), or into the directory NETFOSS_DIR in wwiv.ini names.
+	WWIV looks for netfoss.com in that directory.
 
 ### Linux
 

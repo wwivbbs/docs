@@ -10,8 +10,13 @@ is not.
 
 ## Setup
 
-NetFoss is bundled with WWIV on Windows and available in the ```NETFOSS```
-subdirectory under WWIV's install. i.e. C:\wwiv\netfoss
+NetFoss isn't included with WWIV (antivirus programs often flag it as
+malware, a false positive), so download it yourself from
+[pcmicro.com/netfoss](https://pcmicro.com/netfoss/).
+
+Unzip it into the ```netfoss``` subdirectory of your WWIV install, i.e.
+C:\wwiv\netfoss, so that C:\wwiv\netfoss\netfoss.com exists. To use a
+different directory, set ```NETFOSS_DIR``` in wwiv.ini.
 
 **IMPORTANT** Make sure to copy netfoss.dll to the Windows system32 directory, 
 otherwise netfoss will not be able to load it as a VDD.

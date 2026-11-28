@@ -11,8 +11,10 @@ is not.
 ## Setup
 
 NetFoss isn't included with WWIV (antivirus programs often flag it as
-malware, a false positive), so download it yourself from
-[pcmicro.com/netfoss](https://pcmicro.com/netfoss/).
+malware, a false positive), so download it yourself. Its home,
+pcmicro.com, is offline, so get
+[NETF125.ZIP](https://github.com/wwivbbs/wwiv/raw/507c7dd43b09479b1b3e526eeab79330688fc953/install/platform/win32/NETF125.ZIP)
+from the WWIV source tree on GitHub, where it used to be bundled.
 
 Unzip it into the ```netfoss``` subdirectory of your WWIV install, i.e.
 C:\wwiv\netfoss, so that C:\wwiv\netfoss\netfoss.com exists. To use a

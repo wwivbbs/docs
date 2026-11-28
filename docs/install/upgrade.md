@@ -57,7 +57,7 @@ Take the build of WWIV you downloaded and extract the files into: ```c:\wwiv```.
 
 You must copy  ```sbbsexec.dll``` to ```\windows\system32```. If you use
 [NetFoss](../chains/nf.md), also copy ```netfoss.dll``` there. NetFoss isn't
-included with WWIV; download it from [pcmicro.com/netfoss](https://pcmicro.com/netfoss/).
+included with WWIV; see [NetFoss](../chains/nf.md) for where to download it.
 
 #### Update, edit or create your WWIV.INI file
 

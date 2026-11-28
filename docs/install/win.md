@@ -27,6 +27,9 @@ just say ```c:\wwiv``` from now on.
 
 You must copy  ```sbbsexec.dll``` to ```%WINDIR%\system32```.
 
+NetFoss isn't included with WWIV. If you want to run DOS doors with it,
+download and set it up as described in [NetFoss](../chains/nf.md).
+
 ### Initial Configuration
 
 From a command prompt run wwivconfig.exe  

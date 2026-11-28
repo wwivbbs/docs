@@ -11,7 +11,7 @@ The frequently asked questions for WWIV are separated by category.
 Why does WWIV say that NetFoss isn't installed correctly.
 
 	WWIV doesn't include NetFoss. Download NETF125.ZIP from
-	https://github.com/wwivbbs/wwiv/raw/507c7dd43b09479b1b3e526eeab79330688fc953/install/platform/win32/NETF125.ZIP
+	https://github.com/wwivbbs/wwiv/raw/main/doors/netfoss/NETF125.ZIP
 	and extract it into C:\WWIV\NETFOSS (assuming that C:\wwiv is where
 	WWIV is installed), or into the directory NETFOSS_DIR in wwiv.ini names.
 	WWIV looks for netfoss.com in that directory.

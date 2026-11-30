@@ -25,6 +25,12 @@ Take the build of WWIV you downloaded and extract all the files
 into ```c:\wwiv``` (or c:\bbs). To make it easy on the author(s) we'll 
 just say ```c:\wwiv``` from now on.
 
+From a command prompt in ```c:\wwiv```, run:
+
+    powershell -File .\install.ps1
+
+This creates a **WWIV Command Prompt** shortcut on your desktop that opens a command prompt already in the WWIV directory. Use that shortcut to run wwivconfig, wwivd, and bbs. Running install.ps1 again updates the shortcut if it already exists, and will not overwrite an existing BBS.
+
 You must copy  ```sbbsexec.dll``` to ```%WINDIR%\system32```.
 
 NetFoss isn't included with WWIV. If you want to run DOS doors with it,
@@ -32,7 +38,7 @@ download and set it up as described in [NetFoss](../chains/nf.md).
 
 ### Initial Configuration
 
-From a command prompt run wwivconfig.exe  
+From the WWIV Command Prompt (or any command prompt in ```c:\wwiv```) run wwivconfig.exe  
 You will see this:  
 
     WWIV v5.6.0 (Build ####) Configuration Program.
@@ -77,7 +83,7 @@ Hit ESC to Exit the forms and save your changes.
 Type ESC to exit back to the main menu  
 On the Main Menu hit ESC or Q to exit wwivconfig
 
-From the command prompt at c:\wwiv  
+From the WWIV Command Prompt at c:\wwiv  
 
 * Run wwivd.exe & The WWIV Server daemon will start.
 * If you need to make changes, please use wwivconfig to do so in the (W)
@@ -85,7 +91,7 @@ From the command prompt at c:\wwiv
 
 ### Log on to the BBS
 
-From a command prompt run: ```bbs``` to launch the bbs's Waiting for Caller
+From the WWIV Command Prompt run: ```bbs``` to launch the bbs's Waiting for Caller
 screen.  Note that the name is for historical reasons, and the BBS isn't 
 actually waiting for a call anymore, wwivd handles the inbound telnet sessions.
 

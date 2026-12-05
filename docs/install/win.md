@@ -25,11 +25,22 @@ Take the build of WWIV you downloaded and extract all the files
 into ```c:\wwiv``` (or c:\bbs). To make it easy on the author(s) we'll 
 just say ```c:\wwiv``` from now on.
 
-From a command prompt in ```c:\wwiv```, run:
+In ```c:\wwiv```, double-click **install.cmd** (or run ```install.cmd```
+from a command prompt in ```c:\wwiv```).
 
-    powershell -File .\install.ps1
+This creates a **WWIV Command Prompt** shortcut, with the WWIV icon, on your
+desktop that opens a command prompt already in the WWIV directory. Use that
+shortcut to run wwivconfig, wwivd, and bbs. Running install.cmd again updates
+the shortcut if it already exists, and will not overwrite an existing BBS.
 
-This creates a **WWIV Command Prompt** shortcut on your desktop that opens a command prompt already in the WWIV directory. Use that shortcut to run wwivconfig, wwivd, and bbs. Running install.ps1 again updates the shortcut if it already exists, and will not overwrite an existing BBS.
+!!! note
+    install.cmd runs install.ps1 for you. Windows blocks PowerShell scripts
+    by default ("running scripts is disabled on this system"), so running
+    install.ps1 directly usually fails. install.cmd allows it for that one
+    run only and does not change your system's execution policy. If you
+    prefer to run it by hand, use:
+
+        powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
 
 You must copy  ```sbbsexec.dll``` to ```%WINDIR%\system32```.
 
@@ -138,6 +149,20 @@ Continue on to more advanced [wwivd](../conn/telnet.md) settings
 to get on the Internet. But we suggest you read through the rest of the 
 documentation before you get too excited about that just yet. But don't worry, 
 it's not hard at all!
+
+
+### Connecting with SSH
+
+To accept SSH connections, set the SSH Port in [wwivd](../conn/telnet.md).
+
+In SyncTERM, set the directory entry's Connection Type to SSH and fill in
+both Username (your WWIV user number or user name) and Password. If
+Password is left blank, SyncTERM offers a public key first, and WWIV drops
+the connection
+(see [issue #1829](https://github.com/wwivbbs/wwiv/issues/1829)). The
+"SSH (no auth)" connection type does not work with WWIV either. Clients
+that ask for the password when they connect, such as OpenSSH, are not
+affected.
 
 
 ### Configuring WWIVnet 

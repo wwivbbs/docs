@@ -272,6 +272,54 @@ doesn't exist or isn't applicable to the caller because of a constraint
 | msg | Used fror all clients.  It may contain both heart and pipe codes.  This is the most common type of file extension used in WWIV since colors may be used with both heart or pipe codes.
 
 
+### Random and Screen Size Versions
+
+Any display file (in gfiles, a menu set, or a menu) can have random versions
+and versions for larger terminals. Name them:
+
+```
+<base>[.<n>][.c<cols>[x<lines>]].<ext>
+```
+
+| Part | Meaning | Examples |
+|------|---------|----------|
+| `.<n>` | random version n (any number; gaps are fine) | `logoff.1.ans`, `logoff.2.ans` |
+| `.c<cols>` | for terminals at least cols wide | `logoff.c132.ans` |
+| `.c<cols>x<lines>` | for terminals at least cols wide **and** lines tall | `logoff.c160x50.ans` |
+| `<ext>` | `.ans`, `.b&w` or `.msg`, as above | |
+
+The random number always comes before the size, e.g. `logoff.2.c160.ans`.
+
+For example, with these files:
+
+```
+logoff.ans          logoff.1.ans          logoff.2.ans          <- under 132 columns
+logoff.c132.ans     logoff.1.c132.ans                           <- 132+ columns
+logoff.c160x50.ans                                              <- 160x50 or larger
+```
+
+WWIV looks in the menu set's gfiles directory, then the main gfiles
+directory, and uses the first one with a file the caller can display. There,
+it picks:
+
+1. **Type**: `.ans`, `.b&w` or `.msg`, as above. Any version counts, so
+   `logoff.1.ans` and `logoff.2.ans` work without a plain `logoff.ans`.
+2. **Size**: the widest size that fits the caller's screen width and height
+   in their defaults, then the tallest. A file with no size always fits. If
+   none fit, the smallest size is used.
+3. **Random**: one of the files of that size, all equally likely. The file
+   with no number counts too, so `logoff.ans`, `logoff.1.ans` and
+   `logoff.2.ans` are each shown a third of the time.
+
+Asking for a file by its full name (like `logoff.ans`) always shows that file.
+
+Before WWIV 5.10, a bare number was a minimum width, so `logon.132.ans` was
+for 132 column terminals. wwivconfig renames these to `logon.c132.ans` when
+you upgrade. The old random welcome screens (`welcome.0`, `welcome.1`, ...
+with no extension) are still shown if there is no `welcome.ans`,
+`welcome.b&w` or `welcome.msg`; rename them to `welcome.ans`,
+`welcome.1.ans`, ... to get ANSI and size versions too.
+
 ### File Names
 
 While there are many others, as a new SysOp, the following MSGs are where

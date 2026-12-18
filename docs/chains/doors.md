@@ -8,23 +8,24 @@ When ChainEdit is run, a summary of the chains currently available, if any, is p
 ```
 A) Description  : ** NEW CHAIN **
 B) Filename     : REM
-C) SL           : 10
-D) AR           : None.
-E) ANSI         : Optional
-F) Exec Mode:     Normal
-I) Launch From  : BBS Root Directory
-J) Local only   : No
-K) Multi user   : No
-L) Registered by: AVAILABLE
-M) Usage        : 0
-N) Age limit    : 0 - 255
+C) ACS          : user.sl >= 10
+D) ANSI         : Optional
+E) Exec Mode    : DOOR32 (Socket)
+F) Launch From  : BBS Root Directory
+G) Local only   : No
+H) Multi user   : No
+I) Usage        : 0
+J) Registered by: AVAILABLE
+K) Local CP437  : No
+L) Pause after  : No
+M) Binary       : N/A
 ```
 
 **A) Description**  
 The description of the chain, printed out for callers. For example, you might have something like "Food Fight" or "TradeWars."  Many sysops put the version number of the game after its title so that users will know whether or not a "new" version that they may have seen elsewhere is running on this BBS.  Many users will upload the "latest" version to the Sysop if that version is not currently running.
 
 **B) Filename**  
-The filename actually executed. The program to be used can have either an EXE, COM, or BAT extension. Programs with a BAS or CHN extension cannot be run from WWIV.
+The filename actually executed. On Windows, the program is usually an EXE, COM, or BAT file. On Linux, it can be a native binary or a script, such as a shell or Python script. Programs with a BAS or CHN extension cannot be run from WWIV.
 
 If the game requires a dropfile as a parameter, you usually use one of these common
 replacement parameters:
@@ -38,66 +39,87 @@ replacement parameters:
 ```
 These parameters are replaced with a full path and filename of the specified text file the bulletin board creates holding data about that caller, such as the caller's name, security level, time left, etc.  For most programs explicitly written for WWIV v4, the parameter should be placed after the filename. If you do not, you will see a "Parameter file not found" error message. If you see that message when running a chain, add the parameter as in "tw2002 %C".  If the program is not specifically made for WWIV, it may be necessary to run it from a batch file to setup other environment variables or settings.  See the game documentation for more information.
 
-If you are running under linux and are having trouble with the parameters being passed to the chain, it may be useful to try calling it in a subshell.  For example, instead of the filename field being `./chains/mydoor/mydoor.exe %R`, try `bash -c "./chains/mydoor/mydoor.exe %R`.
+If you are running under linux and are having trouble with the parameters being passed to the chain, it may be useful to try calling it in a subshell.  For example, instead of the filename field being `./chains/mydoor/mydoor.exe %R`, try `bash -c "./chains/mydoor/mydoor.exe %R"`.
 
-In addition to these, the full list of replacable parameters is [Here](parameters.md)
+In addition to these, the full list of replaceable parameters is [here](parameters.md).
 
-**C) SL**  
-The SL (security level) required in order to run the chain. Most sysops will set this at the level of validated users or higher.
+**C) ACS**  
+The ACS (Access Control System) expression that decides who may run the chain. A newly inserted chain defaults to `user.sl >= 10`, which allows users with a security level of 10 or higher. Earlier versions of WWIV had separate SL, AR, and age limit settings; these are now all expressed with ACS. For example, `user.sl >= 20 && user.age >= 18` requires a security level of at least 20 and an age of at least 18, and `user.ar == 'A'` requires AR A. The sysop can allow only certain people to play a game this way, which may be particularly useful if the game is limited to a certain number of players. See the [ACS Reference](../cfg/acs.md) for the full syntax.
 
-**D) AR**  
-The AR required in order to run the chain.  The sysop can allow only certain people to play the game by adjusting the AR.  This may be particularly useful if the game is limited to a certain number of players.  People can sign up to play the game and those chosen for the first round can be given the appropriate AR.  When the game ends, a different group of players can then be given the AR for another game.
-
-**E) ANSI**  
+**D) ANSI**  
 If ANSI is required in order to run the chain. Because some games or on-line programs make extensive use of ANSI screens, those users who do not have ANSI may experience significant problems with the game.  This feature allows you to screen out the people who do not have ANSI capability.
 
-**F) Exec Mode**  
+**E) Exec Mode**  
 
 Many programs run remotely will not have built in code for accessing the
 modem. WWIV supports several modes for this:
 
-* Normal - Execute the program as a native binary.  Socket handles may be passed to
-  the door using the ```%H``` parameter.
-* STDIO - **Linux and WIN32 Only** -   Execute the program as a native binary that use the
-  stdin, stdout natively and WWIV pipes that input/output to the BBS caller.
-* Emulate DOS FOSSIL - **Win32 only** Requires the sbbsexec.dll to be placed
-  in the WINDOWS\syste32 directory and uses the that DLL to emulate a DOS
-  FOSSIL driver.  Instead of this, you should enable [NetFoss](./nf.md) instead.
-* WWIVFoss OS/2 - **OS/2 only** Requires the DOS door is run using wwivfoss.exe
-  and the node number must be passed to wwivfoss using '/N%N'
+* DOOR32 (Socket) - Execute the program as a native binary.  Socket handles may be passed to
+  the door using the ```%H``` parameter. This was called "Normal" in earlier versions.
 * Emulate DOS Interrupts - **Win32 only** Requires the sbbsexec.dll to be 
-  placed in the WINDOWS\syste32 directory and uses the that DLL to emulate
+  placed in the WINDOWS\system32 directory and uses that DLL to emulate
   DOS IO redirection.  This is not likely to be used and will be removed
   from a future release.
-* Listen Socket Port - **Linux and WIN32 Only** Listens for the door to connect
+* SyncFoss - **Win32 only** Requires the sbbsexec.dll to be placed
+  in the WINDOWS\system32 directory and uses that DLL to emulate a DOS
+  FOSSIL driver.  Instead of this, you should use [NetFoss](./nf.md) instead.
+  This was called "Emulate DOS FOSSIL" in earlier versions.
+* STDIO - **Linux and WIN32 only** -   Execute the program as a native binary that uses
+  stdin and stdout natively, and WWIV pipes that input/output to the BBS caller.
+* NetFoss - **Win32 only** Runs a DOS door with [NetFoss](./nf.md) providing the
+  FOSSIL driver. NetFoss always launches from the Temp/Node Directory.
+* Listen Socket Port - **Linux and WIN32 only** Listens for the door to connect
   back on a local TCP socket on a port specified by parameter %Z
-* Listen UNIX Socket- **Linux and WIN32 Only** Listens for the door to connect
+* Listen UNIX Socket - **Linux and WIN32 only** Listens for the door to connect
   back on a local UNIX domain socket on a path specified by parameter %Z.
   Please note that Windows 10 17063 or later is needed for AF_UNIX support on Windows.
-  This is handy for using QEMU from within BBS to run DOS based doors.  
+  This is handy for using QEMU from within the BBS to run DOS based doors.  
+* WWIVFOSS (Socket Port) - **Linux and WIN32 only** Listens like Listen Socket Port,
+  but speaks the in-band line control protocol of WWIVFOSS, the FOSSIL driver run
+  with its ```-E``` option, for example by a DOS door running under QEMU. WWIV sends
+  heartbeats every ```WWIVFOSS_HEARTBEAT``` seconds (set in wwiv.ini, default 10,
+  0 disables), and this value must be less than or equal to the door's WWIVFOSS
+  ```-H``` setting. When the door drops DTR, or the caller hangs up, WWIV returns
+  the caller to the BBS and gives the door time to exit.
 
-**J) Local only**  
+On OS/2, the SyncFoss position in this list is shown as WWIVFoss OS/2. It requires
+the DOS door to be run using wwivfoss.exe, and the node number must be passed to
+wwivfoss using '/N%N'.
+
+**F) Launch From**  
+Whether the chain starts in the BBS Root Directory or in the instance's Temp/Node Directory. Chains that use NetFoss always start in the Temp/Node Directory.
+
+**G) Local only**  
 This toggle defines the chain to be run in local mode only or unrestricted.
 
-**K) Multi user**  
+**H) Multi user**  
 This toggle allows users on different instances of the BBS to run the chain simultaneously.  The chain itself must support multiple users.  Check the documentation for the chain for proper configuration.
 
-**L) Registered By**  
-If CHAIN_REG = Y in WWIV.INI, you can allow users to sponsor chains for your BBS by paying the registration fees or some other method you may choose.  You can change the sponsor here.
+**I) Usage**  
+This is the number of times the chain has been run.
 
-**M) Usage**  
-The is the number of time the chain has been run.
+**J) Registered by**  
+You can allow users to sponsor chains for your BBS by paying the registration fees or some other method you may choose.  You can change the sponsors here.
 
-**N) Age Limit**  
-This allows chiain access to be limited by age.
+**K) Local CP437**  
+**Windows only.** If set to Yes, the local console uses CP437 while the chain runs, so DOS characters display correctly on the local screen. SyncFoss and NetFoss always use CP437.
+
+**L) Pause after**  
+If set to Yes, WWIV pauses and waits for the caller to press a key after the chain exits.
+
+**M) Binary**  
+Passes data through unchanged, as file transfer programs need. It applies only to STDIO, Listen Socket Port, Listen UNIX Socket, and WWIVFOSS (Socket Port); the other modes show N/A. In the socket modes, the caller's input keeps its NUL bytes. In STDIO mode on Linux, the program's output is not given CR/LF line endings.
 
 
 ## Guidelines
 If you are going to add a door and installation instructions, please include a link to 
-the official source of the game of the game. If the company no longer exists, please 
+the official source of the game. If the company no longer exists, please
 direct everyone to a WWIVnet Node and Transfer Sub where it can be located.
 
 ## Windows 10: NTVDM support and Legacy Console
+
+NTVDM, which runs 16-bit DOS programs, is only available on 32-bit Windows. 64-bit
+editions of Windows cannot run 16-bit DOS doors directly.
 
 If you are using Windows 10, you must be sure to set the *NTVDM Command Prompt*
 to use *legacy console*. 
@@ -106,7 +128,7 @@ To set this, open the console properties and ensure that the
 ``` options -> "Use legacy console"``` checkbox is selected.
 
 ## Compatible Doors
-These doors are known to work on WWIV because one of the SysOps is running them. We'll provide linkes and installation instructions to get you going.
+These doors are known to work on WWIV because one of the SysOps is running them. We'll provide links and installation instructions to get you going.
 
 | Doors with Installation Steps |
 |-------------------------------|
@@ -130,7 +152,7 @@ zarneySplat |
 BBS Simulator | 
 BuZZ | 
 Chat | 
-Clans](doorclan) | 
+Clans |
 Cryptogram |
 Falcon's Eye | 
 Food Fight | 
@@ -343,7 +365,7 @@ for downloading on the WWIV Support Boards.
 ## Links to Lists of Doors
 We don't know if all the Doors on these lists work with WWIV or not. But let's try 'em!
 
-[The BBS Corner](http://www.bbscorner.com/doorgames/doorgamesites.htm)  
+[The BBS Corner](https://bbscorner.com/)  
 
 
 ## MultiNode Impact on Doors

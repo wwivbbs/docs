@@ -1,7 +1,7 @@
 # TradeWars 2002
 ***
 
-[Download TradeWares 2002 from ClassicTW](http://wiki.classictw.com/index.php?title=Application:TradeWars_2002_v3). 
+[Download TradeWars 2002 from ClassicTW](http://wiki.classictw.com/index.php?title=Application:TradeWars_2002_v3).
 These instructions are based on the installation of [2002V309.ZIP](http://wiki.classictw.com/filearchive/apps/2002V309.ZIP).
 
 **NOTE:** You do NOT want the "GS" version of TW2002. The GS version is not a door
@@ -10,7 +10,7 @@ version it is a standalone game server.
 Known Issue | Workaround  or Description
 --- | ---
 NTVDM.EXE Crashes when launching TW2002 on Windows7 | This can happen if your PATH is wrong in ChainEdit. Make sure the path to TW.BAT is correct. In these examples steps ```c:\wwiv\doors\tw.bat %N``` would cause a crash. ```c:\wwiv\doors\tw\tw.bat %N``` is correct and fixes that.
-Unregistered versions will only work locally with wwivd & Default TW2002 Configuration | Unregistered versions of TW2002 only let you use 1 Node. By default, wwuivd reserves Instance 1 of WWIV for the Local Node. To workaround this: Go into the Preferences and change the value of "Use Nodes" from 2 through 4 to 1 through 4.
+Unregistered versions will only work locally with wwivd & Default TW2002 Configuration | Unregistered versions of TW2002 only let you use 1 Node. By default, wwivd reserves Instance 1 of WWIV for the Local Node. To workaround this: Go into the Preferences and change the value of "Use Nodes" from 2 through 4 to 1 through 4.
 
 ## Installation Steps
 
@@ -21,14 +21,18 @@ Unregistered versions will only work locally with wwivd & Default TW2002 Configu
 Editing Chain # 2
 A) Description  : TradeWars 2002
 B) Filename     : c:\wwiv\doors\tw\tw.bat %N
-C) SL           : 10
-D) AR           : None.
-E) ANSI         : Optional
-F) Exec Mode:   : Emulate DOS FOSSIL
-I) Launch From  : BBS Root Directory
-J) Local only   : No
-K) Multi user   : Yes
-Which (A-K,[,],Q) ? 
+C) ACS          : user.sl >= 10
+D) ANSI         : Optional
+E) Exec Mode    : SyncFoss
+F) Launch From  : BBS Root Directory
+G) Local only   : No
+H) Multi user   : Yes
+I) Usage        : 0
+J) Registered by: AVAILABLE
+K) Local CP437  : Yes
+L) Pause after  : No
+M) Binary       : N/A
+(Q=Quit) Which (A-M,[=Prev,]=Next) :
 ```
 
 * In ```c:\wwiv\door\tw``` create ```tw.bat``` and add the following:  
@@ -138,5 +142,5 @@ Node editor: (?) (<>) (X=Exit) [X] :
          Welcome to Trade Wars 2002 ver 3.09.  Game now in Local Mode.
 ```
 
-* **NOTE:** At ths point, if you've followed other door installation guids, you would configure the other nodes. You cannot do this with TW2002 unless you have the registered version. If you have a registered copy of TW2002 go ahead and configure the other nodes. The only difference is the path to the drop file will be ```\wwiv\e\#\temp``` where # is equal to the Node Number.
+* **NOTE:** At this point, if you've followed other door installation guides, you would configure the other nodes. You cannot do this with TW2002 unless you have the registered version. If you have a registered copy of TW2002 go ahead and configure the other nodes. The only difference is the path to the drop file will be ```\wwiv\e\#\temp``` where # is equal to the Node Number.
 * Exit the BBS Node Editor using "X" and then Exit TEDIT using "Q"

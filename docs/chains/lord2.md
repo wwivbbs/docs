@@ -66,18 +66,19 @@ Editing Chain # 1
 
 A) Description  : LORD II - The New World
 B) Filename     : c:\wwiv\lord2\LORD2.BAT %N
-C) SL           : 10
-D) AR           : None.
-E) ANSI         : Optional
-F) Exec Mode:   : Emulate DOS FOSSIL
-I) Launch From  : BBS Root Directory
-J) Local only   : No
-K) Multi user   : Yes
-L) Registered by: AVAILABLE
-M) Usage        : 2
-N) Age limit    : 0 - 255
+C) ACS          : user.sl >= 10
+D) ANSI         : Optional
+E) Exec Mode    : SyncFoss
+F) Launch From  : BBS Root Directory
+G) Local only   : No
+H) Multi user   : Yes
+I) Usage        : 2
+J) Registered by: AVAILABLE
+K) Local CP437  : Yes
+L) Pause after  : No
+M) Binary       : N/A
 
-(Q=Quit) Which (A-N,R,[,]) :
+(Q=Quit) Which (A-M,[=Prev,]=Next) :
 ```
 
 Done.

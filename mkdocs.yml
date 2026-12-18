@@ -30,6 +30,7 @@ nav:
       - 'Linux dosemu Settings': linux/dosemu.md
       - 'Event Management': cfg/eventmgmt.md
       - 'ACS Reference': cfg/acs.md
+      - 'Nightly Door Maintenance on Linux': linux/door_maintenance.md
   - Basic Use:
     - 'WFC Screen (Local Console)': wfc.md
     - 'Frequently Asked Questions (FAQ)': faq.md
@@ -67,6 +68,7 @@ nav:
     - 'MechWars': chains/mechwars.md
     - 'NetFoss': chains/nf.md
     - 'Planets: The Exploration of Space': chains/doorteos.md
+    - 'QEMU and WWIVFOSS DOS Doors': chains/qemu_wwivfoss.md
     - 'Replaceable Parameters': chains/parameters.md
     - 'SR Doors (SRE, BRE, etc)' : chains/srdoor.md
     - 'TradeWars2002': chains/tradewars2002.md

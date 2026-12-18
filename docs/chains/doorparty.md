@@ -41,9 +41,13 @@ The installation instructions were used on Debian 10 with systemd.
 * Choose where you want the connector daemon to live, for example `/opt/doorparty-connector`
 * `sudo mkdir -p /opt/doorparty-connector`
 * `cd /opt/doorparty-connector`
-* `sudo wget https://raw.githubusercontent.com/echicken/dpc2/master/doorparty-connector.ini`
-* `sudo wget https://github.com/echicken/dpc2/blob/master/build/linux_x64/doorparty-connector`
-* `sudo wget https://raw.githubusercontent.com/echicken/dpc2/master/doorparty-connector.service`
+* Download the Linux x64 release, which contains `doorparty-connector` and a sample `doorparty-connector.ini`, and extract it. For ARM systems such as a Raspberry Pi, use `doorparty-connector-linux-arm.tgz` instead.
+
+  `sudo wget https://github.com/echicken/dpc2/releases/download/latest/doorparty-connector-linux-x64.tgz`
+
+  `sudo tar xzf doorparty-connector-linux-x64.tgz`
+
+* `sudo wget https://raw.githubusercontent.com/echicken/dpc2/master/init/doorparty-connector.service`
 * If you did not use /opt/doorparty-connector as your install path, edit the paths in `doorparty-connector.service`
 * `sudo ln -s $PWD/doorparty-connector.service /etc/systemd/system/doorparty-connector.service`
 * `sudo systemctl daemon-reload`
@@ -52,20 +56,25 @@ The installation instructions were used on Debian 10 with systemd.
 
 2. Either clone the [git repository](https://github.com/uriel1998/WWIV_Utilities/tree/master/networked-bbs-doors), or download the file [networked-bbs-doors.zip](https://github.com/uriel1998/WWIV_Utilities/raw/master/networked-bbs-doors/networked-bbs-doors.zip).  
 Place the `doorparty` directory alongside your other doors. These instructions 
-assume you have placed it in `/home/wwiv/chains/doorparty`.
+assume you have placed it in `/opt/wwiv/chains/doorparty`.
 
-3. Set up the door. For WWIV, the entries to change are:
+3. Set up the door in ChainEdit (`//CE` at the main menu, or `C` at the WFC
+screen). For WWIV, insert a chain and set:
 
-`A) Description  : Door Party`
-`B) Filename     : bash -c "./chains/doorparty/doorparty-link.sh -f %1 -s AA"`
-`F) Exec Mode:     STDIO`
+```
+A) Description  : Door Party
+B) Filename     : /opt/wwiv/chains/doorparty/doorparty-link.sh -f %1 -s AA
+C) ACS          : user.sl >= 10
+D) ANSI         : Optional
+E) Exec Mode    : STDIO
+```
 
 **IMPORTANT** - the variable after `-s` is your system tag, as assigned by DoorParty.
 
 Additional command-line options for `doorparty-link.sh` are:
 
 * -h = show this help
-* -u = manually specify an user **name**, overrides any in CHAIN.TXT
+* -u = manually specify a user **name**, overrides any in CHAIN.TXT
 * -s = Your SystemTag from DoorParty. Do NOT use brackets.
 * -f = The path to CHAIN.TXT
 * -a = The path to optional ANSI file splash screen
@@ -75,17 +84,22 @@ If `doorparty.ans` is in the script directory and no other file is specified wit
 the `-a` switch, it will be shown automatically. You can specify another filename 
 by calling it like so: 
 
-`bash -c "./chains/doorparty/doorparty-link.sh -f %1 -s AA -a /path/to/file.ANS"`
+```
+B) Filename     : /opt/wwiv/chains/doorparty/doorparty-link.sh -f %1 -s AA -a /path/to/file.ANS
+```
 
-This feature may be of particular use if you use BBSLink as a "direct door" so 
+This feature may be of particular use if you use DoorParty as a "direct door" so 
 that there are different "loading" screens for each door.
 
 If you wish to use the script as a "direct door" link instead of going to the 
-menu, set up a new door entry, but modify the filename like so:
+menu, set up a new chain, and add `-d` followed by the door code to the
+filename, keeping your system tag after `-s`:
 
-`B) Filename     : bash -c "./chains/doorparty/doorparty-link.sh -f %1 -d DOORCODE"`
+```
+B) Filename     : /opt/wwiv/chains/doorparty/doorparty-link.sh -f %1 -s AA -d DOORCODE
+```
 
-A list of valid door codes is found on the [here](https://wiki.throwbackbbs.com/doku.php?id=doorcode).
+A list of valid door codes is found [here](https://wiki.throwbackbbs.com/doku.php?id=doorcode).
 
 If you are using another BBS system that can pass the username, use the `-u` 
 switch followed by the username variable.  You can also use this from the 

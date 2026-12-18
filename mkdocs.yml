@@ -61,6 +61,7 @@ nav:
     - 'Darkness': chains/darkness.md
     - 'DoorMUD': chains/doormud.md
     - 'DoorParty': chains/doorparty.md
+    - 'Native Linux Doors': chains/linux_native.md
     - 'LORD': chains/lord.md
     - 'LORD2': chains/lord2.md
     - 'MechWars': chains/mechwars.md

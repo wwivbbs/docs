@@ -25,7 +25,7 @@ a lot easier (and potentially necessary for certain advanced configurations).
 
 Package | Comments
 ------- | ----------
-dosemu | to run dos|based doors and utilities  
+dosemu2 | to run DOS-based doors and utilities  
 dos2unix/unix2dos | for converting file types  
 
 
@@ -169,12 +169,12 @@ sudo find /opt/wwiv -type f -perm 666 -exec chmod 0664 {} +
 
 7. Reboot and profit.
 
-### dosemu config 
+### DOSEMU2 config 
 
-**dosemu** is used for a number of things that can't be handled natively in
+**DOSEMU2** is used for a number of things that can't be handled natively in
 linux (ie, DOS binaries). Here are some config details: 
 
-* [dosemu common settings](../linux/dosemu.md) - general settings for dosemu  
+* [Linux DOSEMU2 settings](../linux/dosemu.md) - settings for running DOS doors with DOSEMU2  
 
 ### Configuring WWIVnet 
 

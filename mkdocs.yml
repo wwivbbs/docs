@@ -18,7 +18,6 @@ nav:
   - Installation:
       - 'Windows Installation': install/win.md
       - 'Linux Installation': install/linux.md
-      - 'Linux dosemu Settings': linux/dosemu_scripts.md
       - 'Upgrading from Previous Versions': install/upgrade.md
   - Basic Configuration:
       - 'wwivconfig': cfg/wwivconfig.md
@@ -27,7 +26,7 @@ nav:
       - 'Log Files': cfg/logfiles.md
       - 'Displaying Text': cfg/displaying_text.md
       - 'WWIVbasic Reference': cfg/wwivbasic.md
-      - 'Linux dosemu Settings': linux/dosemu.md
+      - 'Linux DOSEMU2 Settings': linux/dosemu.md
       - 'Event Management': cfg/eventmgmt.md
       - 'ACS Reference': cfg/acs.md
   - Basic Use:

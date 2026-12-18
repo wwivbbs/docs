@@ -24,46 +24,84 @@ loaded by default if they exist).
 
 2. Installation
 
-The installation instructions were used on Debian 10 with systemd.
+These instructions assume that WWIV is installed in `/opt/wwiv` and that the
+`bbslink` directory is placed in `/opt/wwiv/chains/bbslink`.
 
 Either clone the [git repository](https://github.com/uriel1998/WWIV_Utilities/tree/master/networked-bbs-doors), or download the file [networked-bbs-doors.zip](https://github.com/uriel1998/WWIV_Utilities/raw/master/networked-bbs-doors/networked-bbs-doors.zip).  
 
-Extract the `bbslink` directory alongside your other doors. These instructions 
-assume you have placed it in `/home/wwiv/chains/bbslink`.
+Extract the `bbslink` directory alongside your other doors, and make the
+script executable:
 
-2. Edit `bbslink.ini` and put in the syscode, authcode, and schemecode where 
+```shell
+chmod +x /opt/wwiv/chains/bbslink/bbslink.sh
+```
+
+3. Edit `bbslink.ini` and put in the syscode, authcode, and schemecode where 
 appropriate.
 
-3. Set up the door. For WWIV, the entries to change are:
+`bbslink.ini` holds your BBSLink credentials, so keep its permissions tight
+and make sure it is owned by the `wwiv` user:
 
-`A) Description  : BBSLink`
-`B) Filename     : bash -c "./chains/bbslink/bbslink.sh -f %1"`
-`F) Exec Mode:     STDIO`
+```shell
+chmod 600 /opt/wwiv/chains/bbslink/bbslink.ini
+```
+
+4. Set up the door in ChainEdit (`//CE` at the main menu, or `C` at the WFC
+screen). To offer the BBSLink menu, insert a chain and set:
+
+```
+A) Description  : BBSLink
+B) Filename     : /opt/wwiv/chains/bbslink/bbslink.sh -f %1 -u %V
+C) ACS          : user.sl >= 10
+D) ANSI         : Optional
+E) Exec Mode    : STDIO
+```
+
+`%1` is the full path to `CHAIN.TXT`, and `%V` is the caller's user number.
+Passing `-u %V` gives the script the user number directly.
 
 Additional command-line options for `bbslink.sh` are:
 
 * -h = show this help
-* -u = manually specify an user **number**, overrides any in CHAIN.TXT
+* -u = manually specify a user **number**, overrides any in CHAIN.TXT
 * -f = The path to CHAIN.TXT
 * -a = The path to optional ANSI file splash screen
 * -d = The door code to use (defaults to the menu)
 
 If you are using another BBS system that can pass the user **number**, use the `-u` 
-switch followed by the username variable.  You can also use this from the 
+switch followed by the user number.  You can also use this from the 
 command-line yourself, e.g. `bbslink.sh -u USERNUMBER`
 
 If `bbslink.ans` is in the script directory and no other file is specified with 
 the `-a` switch, it will be shown automatically. You can specify another filename 
 by calling it like so: 
 
-`bash -c "./chains/bbslink/bbslink.sh -f %1 -a /path/to/file.ANS"`
+```
+B) Filename     : /opt/wwiv/chains/bbslink/bbslink.sh -f %1 -u %V -a /path/to/file.ANS
+```
 
 This feature may be of particular use if you use BBSLink as a "direct door" so 
 that there are different "loading" screens for each door.
 
-If you wish to use the script as a "direct door" link instead of going to the 
-menu, set up a new door entry, but modify the filename like so:
+## Direct doors
 
-`B) Filename     : bash -c "./chains/bbslink/bbslink.sh -f %1 -d DOORCODE"`
+If you wish to use the script as a "direct door" link instead of going to the 
+menu, set up a new chain for each door, and add `-d` followed by the door
+code to the filename. For example:
+
+```
+A) Description  : BBSLink: Legend of the Red Dragon
+B) Filename     : /opt/wwiv/chains/bbslink/bbslink.sh -f %1 -u %V -d lord
+E) Exec Mode    : STDIO
+```
+
+```
+A) Description  : BBSLink: TEOS
+B) Filename     : /opt/wwiv/chains/bbslink/bbslink.sh -f %1 -u %V -d teos
+E) Exec Mode    : STDIO
+```
+
+Other direct doors are set up the same way, for example with `-d gwar` for
+Global War or `-d ooii` for Operation Overkill II.
 
 A list of valid door codes is found on the [BBSLink website](http://www.bbslink.net/sysop/).

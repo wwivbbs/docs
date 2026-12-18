@@ -1,4 +1,4 @@
-# Replacable parameters
+# Replaceable parameters
 ***
 
 When executing doors (chains), transfer protocols, or any other external program 
@@ -7,13 +7,13 @@ instance information. In addition to the ```%1-%5``` parameters specific
 to each invocation, there are parameters available when executing any
 external program.
 
-Here's the list of all replacable parameters:
+Here's the list of all replaceable parameters:
 
 
 | Param  | Description                          | Example
 |--------|--------------------------------------|----------------------------------|
 | %%     | A single '%'                         | "%"
-| %1-%5  | Specified passed-in parameter        |
+| %1-%5  | Specified passed-in parameter. For doors, %1 is the CHAIN.TXT full pathname (legacy parameter) |
 | %A     | callinfo full pathname               | "c:\wwiv\e\1\temp\callinfo.bbs"
 | %B     | Full path to BATCH directory         | "c:\wwiv\e\1\batch"
 | %C     | chain.txt full pathname              | "c:\wwiv\e\1\temp\chain.txt"
@@ -30,4 +30,6 @@ Here's the list of all replacable parameters:
 | %S     | Com port BPS rate                    | "38400"
 | %T     | Time remaining (min)                 | "30"
 | %U     | Username                             | "Rushfan #1"
+| %V     | User number                          | "1"
+| %Z     | Socket port or path                  | "12345" or "/wwiv/bbs/e/1/scratch/wwiv.sock"
 

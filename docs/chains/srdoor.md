@@ -50,14 +50,15 @@ Your WWIV Door Configuration Settings would be as follows:
 ```
 A) Description  : Falcon's Eye
 B) Filename     : c:\wwiv\door\fe\falc.bat %n
-C) SL           : 10
-D) AR           : None
-E) ANSI         : Optional
-F) Exec Mode:   : Emulate DOS FOSSIL
-I) Launch From  : BBS Root Directory
-J) Local only   : No
-K) Multi user   : No
-L) Registered by: AVAILABLE
-M) Usage     	: 
-N) Age limit	: 0 - 255
+C) ACS          : user.sl >= 10
+D) ANSI         : Optional
+E) Exec Mode    : SyncFoss
+F) Launch From  : BBS Root Directory
+G) Local only   : No
+H) Multi user   : No
+I) Usage        :
+J) Registered by: AVAILABLE
+K) Local CP437  : Yes
+L) Pause after  : No
+M) Binary       : N/A
 ```

@@ -33,7 +33,7 @@ list, he has the option to do so by using the ALLOWEDIT
 option.                                                       
 
 ### [C] Chain Editor  
-Brings up the [Chain \ Door Editor Menu](doors)
+Brings up the [Chain \ Door Editor Menu](../chains/doors.md)
 ### [E] Events Editor  
 Bring up the Events editor. Events are scheduled Jobs run on a schedule or after other system events.
 ### [I] Instance Editor  

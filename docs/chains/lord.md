@@ -21,15 +21,17 @@ Editing Chain # 0
 
 A) Description  : Legend of the Red Dragon (LORD)
 B) Filename     : c:\wwiv\lord\lord.bat %N
-C) SL           : 10
-D) AR           : None.
-E) ANSI         : Optional
-F) Exec Mode:     Emulate DOS FOSSIL
-I) Launch From  : BBS Root Directory
-K) Multi user   : Yes
-L) Registered by: AVAILABLE
-M) Usage        : 0
-N) Age limit    : 0 - 255                            
+C) ACS          : user.sl >= 10
+D) ANSI         : Optional
+E) Exec Mode    : SyncFoss
+F) Launch From  : BBS Root Directory
+G) Local only   : No
+H) Multi user   : Yes
+I) Usage        : 0
+J) Registered by: AVAILABLE
+K) Local CP437  : Yes
+L) Pause after  : No
+M) Binary       : N/A
 ```
 
 * From the command prompt run c:\wwiv\lordcfg.exe

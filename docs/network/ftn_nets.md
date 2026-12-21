@@ -255,6 +255,15 @@ Press **I** and enter your uplink's address in `Z:N/O` form, for example
 For a leaf node, set **Routes** to the zone followed by `:*`, for example
 `1:*`, so that all mail for the network goes through the uplink.
 
+**Compression** set to `ZIP`, the usual choice, needs `zip` and `unzip` on
+your system `PATH`. Having them in the WWIV directory, such as `C:\WWIV`, is
+not enough, because `networkf` changes into the temporary inbound or
+temporary outbound directory before it runs the archiver. On Windows, add
+`C:\WWIV`, or a utilities folder that contains `zip.exe` and `unzip.exe`, to
+`PATH`. Or set **Compression** to `PKT` to send plain packets without
+bundling, but inbound ZIP bundles from other systems still need `unzip` on
+`PATH`.
+
 #### Session password vs. packet password
 
 These are two different passwords:
@@ -560,6 +569,7 @@ Each program writes its own log file in the WWIV log directory, for example
 | `Unable to validate FTN address against nodelist.` | The nodelist is missing, still archived, or **Nodelist Base** does not match its file name. |
 | `Received email to user` in `network2.log` | Inbound NetMail was addressed to a name that is not a local user, and it was written to `dead.net`. |
 | `Unable to find AREA_TAG for tic file` in `networkt.log` | The file area does not have that AREA tag under **T) FTN Area Tags** in `//DE`. |
+| `Failed executing:` followed by an archiver command in `networkf.log` | The archiver, such as `zip` or `unzip`, is not on `PATH`. Put the WWIV directory, or the folder that contains the archiver, on `PATH`. |
 
 ## Command Line Tools
 

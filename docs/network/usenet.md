@@ -31,7 +31,7 @@ Change this number as required to work with your BBS.
 @1     &    *123-555-INET #57600      $!|    [     ]  "Your BBS Name"
 @32767      *123-555-NEWS #57600       !     [     ]  "Usenet Internet Gateway"
 ```
-* Create \wwiv\nets\usenet\callout.net
+* Create \wwiv\nets\usenet\callout.net. See [callout.net](wwivnet.md#calloutnet) for the format of this file.
 ```
 @32767  &&
 * Create \wwiv\nets\usenet\connect.net

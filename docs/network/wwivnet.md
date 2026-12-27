@@ -82,7 +82,8 @@ assumes you are in your WWIV installation directory.
 
 * Create \wwiv\nets\wwivnet\callout.net with ```@1 && /60 "password"``` 
   replacing password with the one provided by 1@1. *NOTE* The double quotes
-  are necessary in the file.
+  are necessary in the file. See [callout.net](#calloutnet) for the other
+  options.
 * Run ```network3 y``` which will verify your configuration and files and
   send an email to your local #1 mailbox. If no network number is given, .0
   is assumed, so ```network3 y``` is the same as ```network3 y .0``` 
@@ -142,6 +143,172 @@ hour is *more* than sufficient.)  You can use [cron](https://linuxconfig.org/usi
 [systemd](https://linuxconfig.org/how-to-schedule-tasks-with-systemd-timers-in-linux), or 
 another process to call this command from ${WWIV_DIR}.
 
+
+## callout.net
+
+`callout.net` lists the systems that your node exchanges mail with on a
+WWIVnet style network. For each node, it sets the session password, whether
+your system may call that node, and when `wwivd` should call it. It does not
+hold the remote host name or port. Those come from `binkp.net`.
+
+The file lives in the network directory set in `wwivconfig`, which is usually
+`nets/<netname>/callout.net` (for WWIVnet, `nets/wwivnet/callout.net`). Edit it
+with a plain text editor, such as `vi` on Linux or Notepad++ on Windows. You
+can also edit the same entries in `wwivconfig`, under **N. Network
+Configuration**, by selecting the network and then **Callout.net**. Saving from
+`wwivconfig` rewrites the file, so any comment lines are removed, and the
+legacy flags `-`, `_`, `;`, `^`, `$`, and `*` are dropped.
+
+After you change `callout.net`, run `network3` for that network, or let
+`networkc` do it. `network3` adds a `contact.net` record for each node in
+`callout.net`, and both `wwivd` and a forced callout from the WFC screen skip
+a node that has no `contact.net` record.
+
+### Line Format
+
+Each entry is one line, and the line must start with `@` followed by the node
+number. Leading and trailing spaces are ignored. Any line that does not start
+with `@` is ignored, so a line that starts with `;` or any other text works as
+a comment. On an `@` line, though, `;` is a legacy flag, not a comment.
+
+If the same node appears on more than one line, the first line is used, and
+the later lines are ignored.
+
+The options can appear in any order after the node number.
+
+| Token | Meaning |
+| ----- | ------- |
+| `@node` | The node number of the system that this line describes. It is required, and it must be the first thing on the line. |
+| `"password"` | The session password for this node, in double quotes. The quotes are required. If the password is missing or empty, BinkP uses `-`. The same password is sent when you call this node, and it is checked when this node calls you. |
+| `/minutes` | Call this node every this many minutes, even if nothing is waiting to be sent. A value from 1 to 9 is raised to 10. |
+| \|k | Call this node when at least this many kilobytes are waiting to be sent to it, even if the `/minutes` interval has not passed. \|0 is treated as 1. |
+| `(start)end` | Limit calls to certain local hours. See [Hour Window](#hour-window) below. |
+| `+` | Do not call this node. The node can still call you. This also blocks a forced callout from the WFC screen. |
+| `=` | Hide this node from the WFC pending list, and from the list of nodes offered for a forced callout. |
+| `&` | Legacy flag meaning that the other system can send data back. It is parsed, but ignored. `&&` is the same flag twice. |
+| `-` | Legacy flag for calling only during AT&T night hours. It is parsed, but ignored. |
+| `_` | Legacy flag for transferring by PPP. It is parsed, but ignored. |
+| `~` | Legacy receive-only flag. It is parsed, but ignored, and it does not stop outbound mail. |
+| `!` | Legacy once-per-day flag. It is parsed, but ignored. The character right after `!` is skipped, which is how an old `!24` is passed over. |
+| `%n` | Legacy modem macro number. It is parsed and stored, but not used. |
+| `;` | Legacy compression flag. It is parsed, but ignored. |
+| `^` | Legacy HSLINK flag. It is parsed, but ignored. |
+| `$` | Legacy flag to force the area code when dialing. It is parsed, but ignored. |
+| `*` | Legacy flag for ten-digit dialing. It is parsed, but ignored. |
+
+Any other character outside the quoted password is ignored.
+
+### When wwivd Calls
+
+When **Net Callouts** is Yes, `wwivd` checks each `callout.net` entry about
+once a minute.
+
+`wwivd` does not call a node automatically when any of these is true:
+
+* The line has `+`.
+* The current local hour is outside the hour window.
+* The node has no `contact.net` record.
+* Neither `/minutes` nor `|k` is set. A line with only a node
+  number and a password is never called automatically.
+* `/minutes` is set, that many minutes have not passed since the last contact
+  attempt, and the pending packet is smaller than `|k`, or
+  `|k` is not set.
+
+If `/minutes` is set, `wwivd` calls when that many minutes have passed since
+the last contact attempt, even if nothing is waiting to be sent. The last
+contact attempt includes a failed connection.
+
+If `|k` is set, `wwivd` calls when at least that many kilobytes
+are waiting, even if the `/minutes` interval has not passed. If `/minutes` is
+not set, `|k` is the only reason `wwivd` will call.
+
+A forced callout from the WFC screen ignores `/minutes` and
+`|k`, but it still honors `+` and the hour window.
+
+### Hour Window
+
+Write the window as `(start)end`, for example `(8)17`. The form `(8-17)`
+sets the same hours, because `-` is only the ignored legacy flag.
+
+The hours are local time, from 0 to 23, and the ending hour is not included.
+
+* If the starting hour is missing, the ending hour is missing or 0, or the two
+  hours are equal, there is no hour restriction.
+* If the starting hour is less than the ending hour, calls are allowed from
+  the starting hour up to, but not including, the ending hour. `(8)17` allows
+  calls from 08:00 until 17:00.
+* If the starting hour is greater than the ending hour, calls are allowed from
+  the ending hour up to, but not including, the starting hour. `(20)2` allows
+  calls from 02:00 until 20:00, so it does not mean overnight.
+
+### Examples
+
+Call the WWIVnet hub every 60 minutes:
+
+```
+@1 /60 "password"
+```
+
+The setup example `@1 && /60 "password"` does the same thing, because `&` is
+ignored.
+
+Add a second direct connection, to node `@3`, and call it every 60 minutes, or
+sooner if at least 10 KB is waiting:
+
+```
+; WWIVnet hub
+@1 /60 "hubpassword"
+; Direct connection to node 3
+@3 /60 |10 "peerpassword"
+```
+
+Do not call node `@3`. It can still call you, and the password is still
+checked:
+
+```
+@3 + "peerpassword"
+```
+
+Call the hub every 60 minutes, but only from 08:00 until 17:00 local time:
+
+```
+@1 /60 (8)17 "password"
+```
+
+Always put the password in double quotes. A password that is not quoted is
+ignored, and BinkP then uses `-`.
+
+### binkp.net
+
+For a BinkP call, the host and port come from `binkp.net` in the same network
+directory. A line in `binkp.local.net`, in that directory, overrides the
+`binkp.net` entry for the same node. A `binkp.net` line looks like this:
+
+```
+@3 host.example.com:24554
+```
+
+If the port is left off, port 24554 is used.
+
+`callout.net` supplies the password, the schedule, and the options. If a node
+is listed in `callout.net` but has no entry in `binkp.net` or
+`binkp.local.net`, WWIV does not call it over BinkP.
+
+Both systems must have the same password for the connection.
+
+### Checking the File
+
+From the WWIV directory, run:
+
+```
+wwivutil net callout
+```
+
+On Linux, use `./wwivutil net callout` if the current directory is not on your
+path. The command prints the parsed `callout.net` for every network, including
+the node number, the password, the hour window, the minimum kilobytes, and the
+line as WWIV would write it. The `/minutes` value is shown on that rewritten
+line. This command was previously named `wwivutil net dump_callout`.
 
 ## Subscribing to Message Subs
 
